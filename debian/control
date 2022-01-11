@@ -3,7 +3,7 @@ Section: x11
 Priority: optional
 Maintainer: Debian Xfce Maintainers <debian-xfce@lists.debian.org>
 Uploaders: Yves-Alexis Perez <corsac@debian.org>
-Build-Depends: debhelper-compat (= 12),
+Build-Depends: debhelper-compat (= 13),
                dpkg-dev (>= 1.16.1),
                gobject-introspection,
                gtk-doc-tools,
@@ -22,7 +22,8 @@ Build-Depends: debhelper-compat (= 12),
                qtbase5-dev,
                valac,
                yelp-tools
-Standards-Version: 4.5.0
+Rules-Requires-Root: no
+Standards-Version: 4.6.0
 Homepage: https://launchpad.net/lightdm
 Vcs-Git: https://salsa.debian.org/xfce-extras-team/lightdm.git
 Vcs-Browser: https://salsa.debian.org/xfce-extras-team/lightdm
