@@ -1,0 +1,15 @@
+diff --git a/src/vt.c b/src/vt.c
+index 920ae68..ed161cc 100644
+--- a/src/vt.c
++++ b/src/vt.c
+@@ -40,8 +40,8 @@ vt_can_multi_seat (void)
+     /* Quick check to see if we can multi seat.  This is intentionally the
+        same check logind does, just without actually reading from the files.
+        Existence will prove whether we have CONFIG_VT built into the kernel. */
+-    return access ("/dev/tty0", F_OK) == 0 &&
+-           access ("/sys/class/tty/tty0/active", F_OK) == 0;
++    return (g_file_test ("/dev/tty0", G_FILE_TEST_EXISTS) &&
++            g_file_test ("/sys/class/tty/tty0/active", G_FILE_TEST_EXISTS));
+ }
+ 
+ gint

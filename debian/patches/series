@@ -10,3 +10,4 @@
 # gooroom
 100_gooroom-define-locale.patch
 101_gooroom-CWE-362.patch
+102_gooroom-CWE-362-and-CWE-367.patch
