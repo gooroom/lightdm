@@ -1,0 +1,33 @@
+Description: Define locale for PAM modules
+ Add locale initialization to lightdm for proper internationalization support.
+Author: Gooroom <gooroom@gooroom.kr>
+Forwarded: not-needed
+
+diff --git a/src/Makefile.am b/src/Makefile.am
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -82,7 +82,8 @@ lightdm_CFLAGS = \
+ 	-DRUN_DIR=\"$(localstatedir)/run/lightdm\" \
+ 	-DCACHE_DIR=\"$(localstatedir)/cache/lightdm\" \
+ 	-DSESSIONS_DIR=\"$(pkgdatadir)/sessions:$(datadir)/xsessions:$(datadir)/wayland-sessions\" \
+-	-DREMOTE_SESSIONS_DIR=\"$(pkgdatadir)/remote-sessions\"
++	-DREMOTE_SESSIONS_DIR=\"$(pkgdatadir)/remote-sessions\" \
++	-DLOCALEDIR=\"$(localedir)\"
+
+ lightdm_LDADD = \
+ 	$(LIGHTDM_LIBS) \
+diff --git a/src/lightdm.c b/src/lightdm.c
+--- a/src/lightdm.c
++++ b/src/lightdm.c
+@@ -539,6 +539,11 @@ remove_login1_seat (login1_seat);
+ int
+ main (int argc, char **argv)
+ {
++    setlocale (LC_ALL, "");
++    bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
++    bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
++    textdomain (GETTEXT_PACKAGE);
++
+     /* Disable the SIGPIPE handler - this is a stupid Unix hangover behaviour.
+      * We will handle pipes / sockets being closed instead of having the whole daemon be killed...
+      * http://stackoverflow.com/questions/8369506/why-does-sigpipe-exist

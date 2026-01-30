@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # Debian lightdm package pre-removal script
 # © 2010 Yves-Alexis Perez, using lightdm script which is
 # Copyright 2001 Branden Robinson.

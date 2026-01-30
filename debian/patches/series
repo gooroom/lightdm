@@ -1,13 +1,7 @@
-03_liblightdm-qt3-add-header-visibility.patch
 01_set-default-path.patch
 02_fix-apparmor-profile.patch
 05_debianize-pam-files.patch
 06_change-user-dirs.patch
 08_reset-SIGPIPE-before-exec.patch
-09_hide_systemd_nologin.patch
-10_fix-build-glibc-2.33.patch
-
-# gooroom
-100_gooroom-define-locale.patch
-101_gooroom-CWE-362.patch
-102_gooroom-CWE-362-and-CWE-367.patch
+0006-Add-ICEAuthority-file-to-the-AppArmor-profile-for-gu.patch
+0007-Fix-tests-failing-on-32-bit-architectures-using-64-b.patch
