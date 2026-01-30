@@ -3,22 +3,23 @@ Description: Fix CWE-362 race condition vulnerability
 Author: Gooroom <gooroom@gooroom.kr>
 Forwarded: not-needed
 
-diff --git a/src/greeter-socket.c b/src/greeter-socket.c
---- a/src/greeter-socket.c
-+++ b/src/greeter-socket.c
+Index: lightdm.git/src/greeter-socket.c
+===================================================================
+--- lightdm.git.orig/src/greeter-socket.c
++++ lightdm.git/src/greeter-socket.c
 @@ -15,6 +15,9 @@
  #include <gio/gio.h>
  #include <gio/gunixsocketaddress.h>
-
+ 
 +#include <fcntl.h>
 +#include <unistd.h>
 +
  #include "greeter-socket.h"
-
+ 
  enum {
-@@ -118,7 +121,10 @@ greeter_socket_start (GreeterSocket *socket, GError **error)
+@@ -118,8 +121,11 @@ greeter_socket_start (GreeterSocket *soc
      g_source_attach (priv->source, NULL);
-
+ 
      /* Allow to be written to */
 -    if (chmod (priv->path, S_IRWXU | S_IRWXG | S_IRWXO) < 0)
 +    int fd = open (priv->path, O_WRONLY);
@@ -28,17 +29,19 @@ diff --git a/src/greeter-socket.c b/src/greeter-socket.c
 +        close (fd);
          g_set_error (error,
                       G_FILE_ERROR,
-@@ -129,6 +135,7 @@ greeter_socket_start (GreeterSocket *socket, GError **error)
+                      g_file_error_from_errno (errno),
+@@ -129,6 +135,7 @@ greeter_socket_start (GreeterSocket *soc
          return FALSE;
      }
-
+ 
 +    close (fd);
      return TRUE;
  }
-
-diff --git a/src/session.c b/src/session.c
---- a/src/session.c
-+++ b/src/session.c
+ 
+Index: lightdm.git/src/session.c
+===================================================================
+--- lightdm.git.orig/src/session.c
++++ lightdm.git/src/session.c
 @@ -805,8 +805,10 @@ session_real_run (Session *session)
              l_warning (session, "Failed to set create system authority dir %s: %s", dir, strerror (errno));
          if (getuid () == 0)
@@ -49,7 +52,7 @@ diff --git a/src/session.c b/src/session.c
                  l_warning (session, "Failed to set ownership of user authority dir: %s", strerror (errno));
 +            close (fd);
          }
-
+ 
          x_authority_filename = g_build_filename (dir, "xauthority", NULL);
 @@ -832,8 +834,10 @@ session_real_run (Session *session)
              l_warning (session, "Failed to create greeter socket dir %s: %s", dir, strerror (errno));
@@ -61,5 +64,5 @@ diff --git a/src/session.c b/src/session.c
                  l_warning (session, "Failed to set ownership of greeter socket dir: %s", strerror (errno));
 +            close (fd);
          }
-
+ 
          g_autofree gchar *path = g_build_filename (dir, "greeter-socket", NULL);

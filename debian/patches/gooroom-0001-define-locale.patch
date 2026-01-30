@@ -3,9 +3,10 @@ Description: Define locale for PAM modules
 Author: Gooroom <gooroom@gooroom.kr>
 Forwarded: not-needed
 
-diff --git a/src/Makefile.am b/src/Makefile.am
---- a/src/Makefile.am
-+++ b/src/Makefile.am
+Index: lightdm.git/src/Makefile.am
+===================================================================
+--- lightdm.git.orig/src/Makefile.am
++++ lightdm.git/src/Makefile.am
 @@ -82,7 +82,8 @@ lightdm_CFLAGS = \
  	-DRUN_DIR=\"$(localstatedir)/run/lightdm\" \
  	-DCACHE_DIR=\"$(localstatedir)/cache/lightdm\" \
@@ -13,13 +14,14 @@ diff --git a/src/Makefile.am b/src/Makefile.am
 -	-DREMOTE_SESSIONS_DIR=\"$(pkgdatadir)/remote-sessions\"
 +	-DREMOTE_SESSIONS_DIR=\"$(pkgdatadir)/remote-sessions\" \
 +	-DLOCALEDIR=\"$(localedir)\"
-
+ 
  lightdm_LDADD = \
  	$(LIGHTDM_LIBS) \
-diff --git a/src/lightdm.c b/src/lightdm.c
---- a/src/lightdm.c
-+++ b/src/lightdm.c
-@@ -539,6 +539,11 @@ remove_login1_seat (login1_seat);
+Index: lightdm.git/src/lightdm.c
+===================================================================
+--- lightdm.git.orig/src/lightdm.c
++++ lightdm.git/src/lightdm.c
+@@ -539,6 +539,11 @@ login1_service_seat_removed_cb (Login1Se
  int
  main (int argc, char **argv)
  {

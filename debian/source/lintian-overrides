@@ -1,2 +1,8 @@
 # the HTML API documentation is generated with gtk-doc-tool from the source code...
 source-is-missing [doc/html/LightDMGreeter.html]
+
+# Gooroom local package - not intended for Debian upload
+lightdm source: no-nmu-in-changelog
+lightdm source: source-nmu-has-incorrect-version-number
+lightdm source: latest-debian-changelog-entry-without-new-date
+lightdm source: unknown-field Original-Maintainer

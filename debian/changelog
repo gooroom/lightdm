@@ -1,3 +1,13 @@
+lightdm (1.32.0-7+grm5~alpha1) gooroom-5.0-unstable; urgency=medium
+
+  [ Gooroom ]
+  * local package: Rebased on gooroom-5.0
+  * Add gooroom-0001-define-locale.patch: Define locale for PAM modules
+  * Add gooroom-0002-CWE-362.patch: Fix race condition vulnerability
+  * Add gooroom-0003-CWE-362-and-CWE-367.patch: Fix TOCTOU vulnerability
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Thu, 30 Jan 2026 19:45:00 +0900
+
 lightdm (1.32.0-7) unstable; urgency=medium
 
   * d/lightdm.prerm: use /bin/sh instead of bash (Closes: #1105016)
