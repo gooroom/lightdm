@@ -1,3 +1,13 @@
+lightdm (1.26.0-8+nDeb12u1+grm4u1) unstable; urgency=medium
+
+  * [#1623] Pick up the Debian 1.26.0-8+deb12u1 security fix: drop
+    06_change-user-dirs and store per-user greeter data in
+    /var/lib/lightdm-data (CVE-2026-129246). The Debian marker is written as
+    +nDeb12u1 so devices on 1.26.0-8+grm4u1 receive it.
+    (Debian 1.26.0-8+deb12u1 cherry-pick)
+
+ -- Gooroom Autobuilder <jenkins@gooroom.kr>  Tue, 17 Nov 2026 11:26:07 +0900
+
 lightdm (1.26.0-8+nDeb12u1) UNRELEASED; urgency=high
 
   * Drop 06_change-user-dirs and store per-user greeter data in
