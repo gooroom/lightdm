@@ -1,3 +1,13 @@
+lightdm (1.32.0-7+nDeb13u1+grm5u1) gooroom-5.0; urgency=medium
+
+  * [#1622] Pick up the Debian 1.32.0-6+deb13u1 security fix: drop
+    06_change-user-dirs and store per-user greeter data in
+    /var/lib/lightdm-data (CVE-2026-129246). The Debian marker is written as
+    +nDeb13u1 so devices on 1.32.0-7+grm5u1 receive it.
+    (Debian 1.32.0-6+deb13u1 cherry-pick)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 17 Nov 2026 11:26:05 +0900
+
 lightdm (1.32.0-7+nDeb13u1) UNRELEASED; urgency=high
 
   * Drop 06_change-user-dirs and store per-user greeter data in
