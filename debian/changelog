@@ -1,3 +1,13 @@
+lightdm (1.26.0-8+nDeb12u1) UNRELEASED; urgency=high
+
+  * Drop 06_change-user-dirs and store per-user greeter data in
+    /var/lib/lightdm-data, created from debian/lightdm.dirs
+    (CVE-2026-129246). The Debian marker is written as +nDeb so devices on
+    the current +grm package receive it.
+    (Debian 1.26.0-8+deb12u1 cherry-pick)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 17 Nov 2026 09:43:46 +0900
+
 lightdm (1.26.0-8) unstable; urgency=medium
 
   * Team upload.
